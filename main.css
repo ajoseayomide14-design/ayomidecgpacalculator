@@ -1,0 +1,628 @@
+/* GLOBAL RESET & SETUP */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    /* This prevents scrolling down the page */
+    overflow: hidden; 
+}
+
+/* HERO CONTAINER SETUP */
+.hero-container {
+    /* Full viewport size */
+    width: 100vw;
+    height: 100vh;
+    /* Replace with your background image URL */
+    background-image: url('cgpa bgi 02.jpg'); 
+    background-size: cover;
+    background-position: center;
+    
+    /* Using Flexbox to center the main content vertically and horizontally */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center main content (vertically) */
+    align-items: center; /* Center main content (horizontally) */
+    position: relative; /* Needed for positioning the absolute banner */
+}
+
+/* MAIN CONTENT (Title and Button) */
+.content-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Title Styling */
+h1 {
+    font-size: 5rem; /* Big and bold */
+    font-weight: 900;
+    color: #dd9236;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    /* Optional: Add a subtle text shadow if the background is complex */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+/* Button Styling */
+/* Update the main button style to support the sweep effect */
+#startButton {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white; /* Default text color */
+    background-color: #A36647; /* Default background color */
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    /* Important for positioning the sweep element */
+    position: relative; 
+    /* Hide the part of the sweep that is outside the button */
+    overflow: hidden; 
+    /* Set transitions for a smooth color/transform change */
+    transition: color 0.3s ease-in-out, transform 0.1s; 
+    z-index: 10; /* Ensure the button text is above the sweep layer */
+}
+
+/* The actual sweep layer (::before pseudo-element) */
+#startButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0; /* Start with zero width (hidden) */
+    height: 100%;
+    background-color: #f80000; /* The color of the sweep */
+    transition: width 0.3s ease-in-out; /* Smooth transition for the sweep width */
+    z-index: -1; /* Place the sweep layer beneath the text (z-index: 10) */
+}
+
+/* NEW HOVER STYLE to trigger the sweep and change text color */
+#startButton:hover {
+    color: rgb(238, 236, 236); /* Change text color to contrast with white sweep */
+    transform: scale(1.05); /* Slight growth on hover (optional) */
+}
+
+/* On hover, expand the width of the sweep layer to 100% */
+#startButton:hover::before {
+    width: 100%; 
+}
+
+/* Keep the active style for click feedback */
+#startButton:active {
+    transform: scale(0.98);
+}
+
+/* SCROLLING BANNER STYLING */
+.scrolling-banner {
+    position: absolute;
+    bottom: 0; /* Positioned at the very bottom */
+    width: 100%;
+    background-color: rgba(41, 31, 24, 0.4); /* Dark, semi-transparent background */
+    color: #eec79c;
+    padding: 8px 0;
+    white-space: nowrap; /* Ensures text stays on one line for scrolling */
+    overflow: hidden; /* Hides the part of the text that isn't currently visible */
+    box-sizing: border-box;
+}
+
+.banner-text {
+    display: inline-block;
+    padding-left: 100%; /* Starts the text off-screen to the right */
+    font-weight: 500;
+    font-size: 1.1rem;
+    /* CSS Animation for continuous scrolling */
+    animation: scroll-left 20s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Scrolls the entire width of the text off-screen to the left */
+        transform: translateX(-100%); 
+    }
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem; /* Smaller title on smaller screens */
+        margin-bottom: 30px;
+    }
+    
+    #startButton {
+        padding: 12px 30px;
+        font-size: 1.2rem;
+    }
+    
+    .banner-text {
+        font-size: 0.9rem;
+        /* Slow down the scroll on smaller screens for better readability */
+        animation: scroll-left 25s linear infinite; 
+    }
+}
+
+/* --- CALCULATOR SCREEN LAYOUT --- */
+
+/* New class to apply the blur effect to the background element */
+.blurred {
+    filter: blur(8px);
+    /* Ensure a smooth transition when blurring/unblurring */
+    transition: filter 0.5s ease; 
+}
+
+/* Class to hide content using JS */
+.hidden {
+    display: none !important;
+}
+
+/* Full screen overlay for the calculator */
+.calculator-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed; /* Fixes it over the background */
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* The main content box (Curved Rectangle) */
+.calculator-card {
+    background-color: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px; /* Max size for desktop view */
+    border-radius: 20px; /* Curved edges */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Header (Stepper and Cancel button) */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* --- STEPPER STYLING (New) --- */
+.stepper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allows it to take up space between title and cancel button */
+    justify-content: flex-start; /* Aligns stepper to the left */
+    max-width: 60%; 
+}
+
+.step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ccc; /* Inactive background */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.step.active {
+    background-color: #A36647; /* Active/Done color */
+}
+
+.step-line {
+    height: 3px;
+    background-color: #ccc;
+    flex-grow: 1;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+.step-line.active {
+    background-color: #A36647;
+}
+
+/* --- END STEPPER STYLING --- */
+
+
+.cancel-button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.cancel-button:hover {
+    color: #ff0000;
+}
+
+/* Card Content (Title and Input) */
+.card-content h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #291F18; /* Dark brown text */
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: red;
+    font-size: 0.9rem;
+    height: 18px; /* Reserves space so content doesn't jump */
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+/* Card Footer (Navigation) */
+.card-footer {
+    display: flex;
+    justify-content: flex-end; /* Ensures buttons are separate */
+    padding-top: 15px;
+}
+
+.card-footer.justify-space-between {
+    justify-content: space-between;
+}
+
+.nav-button {
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+
+}
+
+.next-button {
+    background-color: #A36647; /* Warm Brown */
+    color: white;
+}
+
+.next-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.next-button:not(:disabled):hover {
+    background-color: #E09C6F; /* Soft Orange/Tan hover color */
+}
+
+#backButton {
+    background-color: #ccc;
+    color: black;
+    margin-right: 15px;
+}
+#backButton:hover {
+    background-color: #bbb;
+}
+
+
+/* RESPONSIVENESS for small screens */
+@media (max-width: 550px) {
+    .calculator-card {
+        padding: 20px;
+    }
+    .card-content h2 {
+        font-size: 1.3rem;
+    }
+    .stepper {
+        max-width: 70%;
+    }
+}
+
+
+/* --- STEP 1/3 SPECIFIC STYLING (New) --- */
+
+.level-semester-grid {
+    display: flex;
+    gap: 30px; /* Space between the two columns */
+    margin-top: 15px;
+}
+
+.level-group,
+.semester-group-custom {
+    flex: 1; /* Makes both columns take equal width */
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Crucial for positioning the custom dropdown menu */
+}
+
+.level-group label,
+.semester-group-custom label {
+    font-weight: 600;
+    color: #291F18;
+    margin-bottom: 5px;
+}
+
+/* Styling for the Level Dropdown and Custom Display (Dynamic Select) */
+.dynamic-select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 2px solid #ccc;
+    /* Curved Borders as requested */
+    border-radius: 15px; 
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none; /* Removes default dropdown arrow in webkit browsers */
+    -moz-appearance: none; /* Removes default dropdown arrow in Firefox */
+    appearance: none; 
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%23A36647%22%20d%3D%22M6%209L0%203h12z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px;
+    cursor: pointer;
+}
+
+.dynamic-select:focus {
+    border-color: #A36647;
+    box-shadow: 0 0 5px rgba(163, 102, 71, 0.5);
+    outline: none;
+}
+
+/* Custom Select Specific Styling */
+.custom-select-display {
+    background-color: #f8f8f8;
+    cursor: pointer;
+    user-select: none;
+}
+.custom-select-display:hover {
+    border-color: #A36647;
+}
+
+/* Custom Dropdown Menu */
+.custom-dropdown-menu {
+    position: absolute;
+    top: 100%; /* Position right below the display field */
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    margin-top: 5px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+}
+
+.dropdown-option {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+.dropdown-option:hover {
+    background-color: #f5f5f5;
+}
+
+/* Hide the native checkbox input */
+.dropdown-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Custom Checkmark Styling */
+.checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: #eee;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-left: auto; /* Push to the right */
+    position: relative;
+}
+
+/* Style the checkmark when checked */
+.dropdown-option input[type="checkbox"]:checked ~ .checkmark {
+    background-color: #A36647;
+    border-color: #A36647;
+}
+
+/* Create the checkmark (✓) */
+.dropdown-option input[type="checkbox"]:checked ~ .checkmark:after {
+    content: "✓"; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Responsive adjustment for the two columns */
+@media (max-width: 550px) {
+    .level-semester-grid {
+        flex-direction: column; /* Stacks the columns vertically on small screens */
+        gap: 20px;
+    }
+}
+
+/* --- STEP 2/3 SPECIFIC STYLING (Dynamic Course Input) --- */
+/* NOTE: Step 3 is now Step 2 */
+
+.course-input-container {
+    /* Set the overall height of the content area inside the card */
+    max-height: 60vh; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fixed Header Row for Course Details */
+.course-input-header {
+    display: grid;
+    /* Defines the column widths: Course Code | Unit | Status | GP */
+    grid-template-columns: 1fr 0.6fr 0.6fr 0.6fr; 
+    gap: 10px;
+    padding: 10px 10px 10px 0; /* Add right padding to compensate for scrollbar */
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #A36647; /* Warm Brown */
+    border-bottom: 2px solid #ccc;
+    position: sticky; /* Keeps the header fixed at the top of the container */
+    top: 0;
+    background-color: white; /* Ensures header is opaque over scrolling content */
+    z-index: 5;
+    text-align: center;
+}
+
+.course-scroll-area {
+    overflow-y: auto; /* Enables vertical scrolling */
+    padding-right: 5px; /* Space for the scrollbar */
+    padding-bottom: 20px;
+}
+
+.placeholder-text {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+}
+
+/* Styling for each Course Block (Semester) */
+.semester-block {
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+.semester-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #291F18;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* Styling for each course input row (Pill-shaped inputs) */
+.course-input-row {
+    display: grid;
+    /* Same column definitions as the header */
+    grid-template-columns: 1fr 0.6fr 0.6fr 0.6fr; 
+    gap: 10px;
+    padding: 8px 0;
+    align-items: center;
+}
+
+/* Styling for all inputs in the row */
+.course-input-row input,
+.course-input-row select {
+    padding: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 20px; /* Pill shape */
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #f9f9f9;
+}
+
+.course-input-row input:focus,
+.course-input-row select:focus {
+    border-color: #E09C6F;
+    box-shadow: 0 0 5px rgba(224, 156, 111, 0.5);
+    outline: none;
+}
+
+/* Specific input width adjustments */
+.course-code-input {
+    text-transform: uppercase; /* Helps with course code validation */
+}
+
+/* Validation styling */
+.input-invalid {
+    border-color: red !important;
+    background-color: #fee;
+}
+
+.input-valid {
+    border-color: green !important;
+}
+
+/* Responsive adjustment for dense input screen */
+@media (max-width: 550px) {
+    .course-input-header,
+    .course-input-row {
+        /* Reduce the GP/Status columns slightly to fit */
+        grid-template-columns: 1fr 0.6fr 0.6fr 0.6fr; 
+        gap: 5px;
+        font-size: 0.8rem;
+    }
+    .course-input-row input,
+    .course-input-row select {
+        padding: 6px;
+        font-size: 0.8rem;
+    }
+}
+
+/* --- STEP 3/3 STYLING (Results) --- */
+
+#resultsDisplay {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #A36647;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    background-color: #fff9f5;
+}
+
+#resultsDisplay h3 {
+    color: #291F18;
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+#resultsDisplay .cgpa-value {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #A36647;
+    line-height: 1;
+    margin: 10px 0;
+}
+
+#resultsDisplay .classification {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: green; /* Default success color */
+}
+
+.print-details-form {
+    padding-top: 10px;
+}
+
+.print-details-form h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.print-details-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="AYOMIDE">
+    <meta name="description" content="contains a calculator for calculating the cgpa of university students">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator</title>
+    <link rel="icon" href="cgpa icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="main.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="hero-container">
+        <div class="content-center">
+            <h1>CGPA CALCULATOR</h1>
+            <button id="startButton">START</button>
+        </div>
+
+        <div class="scrolling-banner">
+            <div class="banner-text">
+                Welcome Great Students!!! &nbsp; &nbsp; Click the Start Button to Calculate Your CGPA. &nbsp; Goodluck!!!
+            </div>
+        </div>
+    </div>
+
+<div class="calculator-screen hidden">
+    <div class="calculator-card">
+        
+        <div class="card-header">
+            <div class="stepper">
+                <div class="step active" data-step="1">1</div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">2</div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">3</div>
+            </div>
+            
+            <button class="cancel-button" aria-label="Cancel and return to home screen">
+                &times; 
+            </button>
+        </div>
+
+        <div id="step1"> 
+            <div class="card-content">
+                <h2>Select your academic level and semester</h2>
+                
+                <div class="level-semester-grid">
+                    <div class="level-group">
+                        <label for="levelSelect">Academic Level</label>
+                        <select id="levelSelect" required class="dynamic-select">
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="100">100 LEVEL</option>
+                            <option value="200">200 LEVEL</option>
+                            <option value="300">300 LEVEL</option>
+                            <option value="400">400 LEVEL</option>
+                            <option value="500">500 LEVEL</option>
+                        </select>
+                    </div>
+                    
+                    <div class="semester-group-custom">
+                        <label for="semesterMultiSelect">Semester(s)</label>
+                        <div id="semesterMultiSelect" class="custom-select-display dynamic-select" tabindex="0">
+                            Select Semester(s)
+                        </div>
+                        
+                        <div id="semesterDropdownMenu" class="custom-dropdown-menu hidden">
+                            <label class="dropdown-option">
+                                1st Semester
+                                <input type="checkbox" data-sem-id="1">
+                                <span class="checkmark"></span>
+                            </label>
+                            <label class="dropdown-option">
+                                2nd Semester
+                                <input type="checkbox" data-sem-id="2">
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        
+                        <p id="levelError" class="error-message"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="step2" class="hidden">
+            <div class="card-content">
+                <h2>Enter the required course details for <span id="currentSemesterTitle"></span></h2>
+                
+                <div class="course-input-container">
+                    
+                    <div class="course-input-header">
+                        <span class="header-course">Course Code</span>
+                        <span class="header-unit">Unit</span>
+                        <span class="header-status">Status</span>
+                        <span class="header-gp">GP</span>
+                    </div>
+
+                    <div id="courseInputsScrollArea" class="course-scroll-area">
+                        <p class="placeholder-text">Please select a level and semester to begin...</p>
+                    </div>
+                </div>
+                <p id="step2Error" class="error-message"></p>
+            </div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <div class="card-content">
+                <h2>Your Cumulative CGPA & Classification</h2>
+                <div id="resultsDisplay">
+                    <p class="placeholder-text">Calculation loading...</p>
+                </div>
+                
+                <hr>
+
+                <div class="print-details-form">
+                    <h3>Optional: Details for Printout</h3>
+                    <input type="text" id="studentName" placeholder="Full Name">
+                    <input type="text" id="matricNumber" placeholder="Matriculation Number">
+                    <p id="printError" class="error-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer justify-space-between">
+            <button id="backButton" class="nav-button back-button hidden">Back</button> 
+            <button id="nextButton" class="nav-button next-button" disabled>Next</button>
+        </div>
+    </div>
+</div>
+
+    <script src="typeshii.js"></script>
+</body>
+</html>
